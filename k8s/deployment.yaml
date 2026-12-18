@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: accuknox-devops-app
+  namespace: accuknox-assignment
+  labels:
+    app: accuknox-devops-app
+spec:
+  replicas: 2
+  # Rolling update: replace pods gradually, zero downtime.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: accuknox-devops-app
+  template:
+    metadata:
+      labels:
+        app: accuknox-devops-app
+    spec:
+      containers:
+        - name: app
+          # Image pushed by GitHub Actions CI to GHCR,
+          # or use a locally built image with Kind (see README).
+          image: ghcr.io/vinitshimpi4-cell/accuknox-devops-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: accuknox-devops-config
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
