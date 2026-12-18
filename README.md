@@ -7,6 +7,13 @@
 A complete DevOps assignment demonstrating Dockerisation, CI/CD, Kubernetes
 deployment, and automation scripting with best practices and documentation.
 
+**🌐 Live demo (static preview):** https://vinitshimpi4-cell.github.io/accuknox-devops-assignment/
+
+> The GitHub Pages link above is a static preview of the app dashboard
+> (`index.html` at the repository root). GitHub Pages cannot run the Node.js
+> server, so live endpoints (`/health`, `/info`) work only when the full app
+> runs via Docker or Kubernetes — see the steps below.
+
 ---
 
 ## Project Overview
@@ -40,6 +47,7 @@ Kubernetes (namespace: accuknox-assignment)
 
 ```
 .
+├── index.html             # Static dashboard preview for GitHub Pages
 ├── app/
 │   ├── server.js          # Sample web app (zero dependencies)
 │   ├── test.js            # Automated tests run in CI
